@@ -1,0 +1,32 @@
+{
+  "model_type": "modernbert",
+  "base_tokenizer": "answerdotai/ModernBERT-base",
+  "vocab_size": 65024,
+  "min_frequency": 2,
+  "model_max_length": 4096,
+  "new_special_tokens": [],
+  "dataset": {
+    "path": "HuggingFaceFW/fineweb-2",
+    "subsets": [
+      "amh_Ethi", "gaz_Latn", "hau_Latn", "ibo_Latn", "kin_Latn", "swh_Latn",
+      "xho_Latn", "yor_Latn", "zul_Latn", "sna_Latn", "som_Latn",
+      "tir_Ethi", "run_Latn", "nya_Latn", "sot_Latn", "lug_Latn"
+    ],
+    "data_files": null,
+    "split": "train",
+    "text_column": "text",
+    "streaming": true,
+    "max_docs_per_subset": 450000,
+    "repeat": {},
+    "upsample_tiers": [[50000, 3], [150000, 2]],
+    "shuffle_buffer_size": 10000,
+    "max_chars_per_doc": null,
+    "num_proc": null,
+    "seed": 42
+  },
+  "batch_size": 1024,
+  "output_dir": "out/afrimodernbert-tokenizer",
+  "push_to_hub": false,
+  "hub_repo_id": null,
+  "hub_private": false
+}
