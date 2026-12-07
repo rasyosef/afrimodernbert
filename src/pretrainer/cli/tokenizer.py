@@ -1,4 +1,4 @@
-"""`ept tokenizer ...` commands."""
+"""`pretrainer tokenizer ...` commands."""
 
 from pathlib import Path
 from typing import Any, Optional
@@ -125,7 +125,7 @@ def train(
 ) -> None:
     """Train a new tokenizer on a (streamed) dataset, fineweb-2 by default.
 
-    Example: ept tokenizer train --subsets swh_Latn,amh_Ethi --vocab-size 32768 --max-docs 100000
+    Example: pretrainer tokenizer train --subsets swh_Latn,amh_Ethi --vocab-size 32768 --max-docs 100000
     """
     overrides = _drop_none({
         "model_type": model_type,

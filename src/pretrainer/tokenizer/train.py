@@ -18,7 +18,7 @@ from ..presets import PRESETS
 
 logger = logging.getLogger(__name__)
 
-CONFIG_FILENAME = "ept_tokenizer_config.json"
+CONFIG_FILENAME = "pretrainer_tokenizer_config.json"
 STATS_FILENAME = "training_stats.json"
 
 

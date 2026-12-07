@@ -3,7 +3,7 @@ import json
 import pytest
 from typer.testing import CliRunner
 
-from encoder_pretrain.cli import app
+from pretrainer.cli import app
 
 runner = CliRunner()
 
@@ -46,7 +46,7 @@ def test_train_end_to_end(tmp_path, jsonl_corpus, model_type):
     tok = AutoTokenizer.from_pretrained(out)
     assert tok.model_max_length == 128
     assert tok.mask_token is not None
-    assert (out / "ept_tokenizer_config.json").exists()
+    assert (out / "pretrainer_tokenizer_config.json").exists()
     stats = json.loads((out / "training_stats.json").read_text(encoding="utf-8"))
     assert stats["total_docs"] == 30
     if model_type.startswith("bert"):

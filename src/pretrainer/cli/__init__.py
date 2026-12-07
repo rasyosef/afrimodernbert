@@ -1,4 +1,4 @@
-"""`ept` command-line entry point."""
+"""`pretrainer` command-line entry point."""
 
 import logging
 
@@ -9,8 +9,8 @@ from .. import __version__
 from .tokenizer import app as tokenizer_app
 
 app = typer.Typer(
-    name="ept",
-    help="encoder-pretrain: pretrain ModernBERT / RoBERTa encoders from scratch.",
+    name="pretrainer",
+    help="pretrainer: pretrain ModernBERT, RoBERTa or BERT encoders from scratch.",
     no_args_is_help=True,
     pretty_exceptions_show_locals=False,
 )
@@ -38,4 +38,4 @@ def main(
         handlers=[RichHandler(show_path=False, rich_tracebacks=True)],
         force=True,
     )
-    logging.getLogger("encoder_pretrain").setLevel(logging.DEBUG if verbose else logging.INFO)
+    logging.getLogger("pretrainer").setLevel(logging.DEBUG if verbose else logging.INFO)

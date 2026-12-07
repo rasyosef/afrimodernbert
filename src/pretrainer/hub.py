@@ -12,7 +12,7 @@ def push_folder_to_hub(
     local_dir: str | Path,
     repo_id: str,
     private: bool = False,
-    commit_message: str = "Upload with encoder-pretrain",
+    commit_message: str = "Upload with pretrainer",
 ) -> str:
     """Create ``repo_id`` (if needed) and upload ``local_dir`` to it. Returns the repo URL."""
     from huggingface_hub import HfApi

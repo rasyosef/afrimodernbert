@@ -1,6 +1,6 @@
 import pytest
 
-from encoder_pretrain.config import DatasetConfig, TokenizerTrainingConfig
+from pretrainer.config import DatasetConfig, TokenizerTrainingConfig
 
 
 def test_json_roundtrip(tmp_path):

@@ -1,7 +1,7 @@
 import pytest
 
-from encoder_pretrain.config import DatasetConfig
-from encoder_pretrain.data.corpus import Corpus, batched, tier_factor
+from pretrainer.config import DatasetConfig
+from pretrainer.data.corpus import Corpus, batched, tier_factor
 
 
 def make(jsonl_corpus, **kw):

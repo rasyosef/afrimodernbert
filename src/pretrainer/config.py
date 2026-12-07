@@ -4,7 +4,7 @@ Every config is a dataclass that round-trips through JSON:
 
     cfg = TokenizerTrainingConfig.from_json_file("cfg.json")
     cfg = cfg.update({"vocab_size": 32768, "dataset": {"subsets": ["swh_Latn"]}})
-    cfg.to_json_file("out/ept_tokenizer_config.json")
+    cfg.to_json_file("out/pretrainer_tokenizer_config.json")
 """
 
 from __future__ import annotations
@@ -150,7 +150,7 @@ class DatasetConfig(BaseConfig):
 
 @dataclass
 class TokenizerTrainingConfig(BaseConfig):
-    """Config for `ept tokenizer train`."""
+    """Config for `pretrainer tokenizer train`."""
 
     _nested: ClassVar[dict[str, type[BaseConfig]]] = {"dataset": DatasetConfig}
 

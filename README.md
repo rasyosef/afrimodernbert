@@ -1,10 +1,10 @@
-# encoder-pretrain (`ept`)
+# pretrainer
 
 A CLI to pretrain **ModernBERT**, **RoBERTa** or **BERT** encoders from scratch.
 
 Pipeline (built incrementally):
 
-1. **Tokenizer**: `ept tokenizer train` ✅
+1. **Tokenizer**: `pretrainer tokenizer train` ✅
 2. Packed, tokenized training data at several context lengths (128 / 512 / 1024 / ...) 🚧
 3. Model initialization from a default or custom Hugging Face config 🚧
 4. Pretraining (MLM) 🚧
@@ -24,7 +24,7 @@ pip install -e .
 The default dataset is [FineWeb-2](https://huggingface.co/datasets/HuggingFaceFW/fineweb-2), **streamed**, so nothing is downloaded up front. Pick languages with `--subsets` (alias `--languages`):
 
 ```bash
-ept tokenizer train --subsets swh_Latn,amh_Ethi,hau_Latn --vocab-size 32768 --max-docs 100000
+pretrainer tokenizer train --subsets swh_Latn,amh_Ethi,hau_Latn --vocab-size 32768 --max-docs 100000
 ```
 
 This starts from the ModernBERT tokenizer: it keeps the normalizer, byte-level BPE pre-tokenizer, special tokens and `[CLS] ... [SEP]` post-processor, and learns a new vocabulary on your data. For a RoBERTa tokenizer (`<s> ... </s>`), add `--model-type roberta`. For an original BERT WordPiece tokenizer (`[CLS] ... [SEP]`, `##` subwords), add `--model-type bert` (cased) or `--model-type bert-uncased`.
@@ -38,7 +38,7 @@ The output directory (default `./tokenizer`) contains:
 | file | what |
 |---|---|
 | `tokenizer.json`, `tokenizer_config.json`, ... | load with `AutoTokenizer.from_pretrained(dir)` |
-| `ept_tokenizer_config.json` | the fully resolved config, which can be re-run with `--config` |
+| `pretrainer_tokenizer_config.json` | the fully resolved config, which can be re-run with `--config` |
 | `training_stats.json` | docs and repeats per subset, final vocab size, special-token ids, a sample tokenization |
 
 ### Configuration
@@ -46,9 +46,9 @@ The output directory (default `./tokenizer`) contains:
 Every option can come from an HF-style JSON config, and CLI flags override it:
 
 ```bash
-ept tokenizer train --print-config > my_tokenizer.json   # dump a full template
-ept tokenizer train -c my_tokenizer.json                 # run it
-ept tokenizer train -c my_tokenizer.json --vocab-size 50368 -o out/tok50k   # override
+pretrainer tokenizer train --print-config > my_tokenizer.json   # dump a full template
+pretrainer tokenizer train -c my_tokenizer.json                 # run it
+pretrainer tokenizer train -c my_tokenizer.json --vocab-size 50368 -o out/tok50k   # override
 ```
 
 Precedence: **CLI flags > JSON config > built-in defaults** (plus the `model_type` preset for `base_tokenizer` and `model_max_length`).
@@ -56,7 +56,7 @@ Precedence: **CLI flags > JSON config > built-in defaults** (plus the `model_typ
 `examples/afrimodernbert_tokenizer.json` reproduces the AfriModernBERT tokenizer: 16 African languages, at most 450k docs each, small languages upsampled by size tier, 65,024 vocab.
 
 ```bash
-ept tokenizer train -c examples/afrimodernbert_tokenizer.json
+pretrainer tokenizer train -c examples/afrimodernbert_tokenizer.json
 ```
 
 <details>
@@ -91,8 +91,8 @@ ept tokenizer train -c examples/afrimodernbert_tokenizer.json
 ### Local data
 
 ```bash
-ept tokenizer train --dataset text --data-files "corpus/*.txt" --vocab-size 16384
-ept tokenizer train --dataset json --data-files data.jsonl --text-column content
+pretrainer tokenizer train --dataset text --data-files "corpus/*.txt" --vocab-size 16384
+pretrainer tokenizer train --dataset json --data-files data.jsonl --text-column content
 ```
 
 ### Publishing
@@ -100,8 +100,8 @@ ept tokenizer train --dataset json --data-files data.jsonl --text-column content
 Log in once with `huggingface-cli login`, or set `HF_TOKEN`. Then either:
 
 ```bash
-ept tokenizer train ... --push-to-hub --hub-repo-id you/my-tokenizer [--private]
-ept tokenizer push ./tokenizer you/my-tokenizer
+pretrainer tokenizer train ... --push-to-hub --hub-repo-id you/my-tokenizer [--private]
+pretrainer tokenizer push ./tokenizer you/my-tokenizer
 ```
 
 ## Development
