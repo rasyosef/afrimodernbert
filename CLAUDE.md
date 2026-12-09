@@ -4,7 +4,7 @@
 
 Pipeline status:
 1. Tokenizer training (`pretrainer tokenizer train`): done
-2. Packed, tokenized data at several context lengths (128 / 512 / 1024 / ...): planned
+2. Packed, tokenized data at one or more context lengths (`pretrainer data prepare`): done
 3. Model init from a default or custom HF config: planned
 4. MLM pretraining: planned
 
@@ -19,10 +19,13 @@ pytest -m "not network"   # skip tests that download base tokenizers
 ## Layout (`src/pretrainer/`)
 
 - `cli/__init__.py`: root Typer app, logging setup (`-v` for debug)
+- `cli/_common.py`: shared CLI helpers (`_csv`, `_parse_repeat`, `_parse_tiers`, `_drop_none`), `Annotated` option types for the dataset/output flags, `dataset_overrides(...)`, `subset_table(...)`
 - `cli/tokenizer.py`: `train` and `push` commands. Flags build a nested overrides dict, filtered by `_drop_none`, then `TokenizerTrainingConfig.update(overrides).resolved()`.
+- `cli/data.py`: `prepare` command, same pattern with `DataPrepConfig`. The download `dataset.num_proc` is `--download-num-proc` here; `--num-proc` is for tokenize/pack.
 - `config.py`: dataclass configs on `BaseConfig` (`from_dict`, `from_json_file`, `to_json_file`, `update`), plus `deep_merge`
 - `presets.py`: `PRESETS`, the per-`model_type` `base_tokenizer` / `model_max_length` defaults
 - `data/corpus.py`: `Corpus`, which loads subsets (streamed by default), caps, shuffles, upsamples and collects per-subset stats
+- `data/pack.py`: `prepare_data`, which materializes the `Corpus` with `Dataset.from_generator` into a temp cache, tokenizes once, then packs (`pack_ids`) and saves one `DatasetDict` per chunk size
 - `tokenizer/train.py`: `train_tokenizer`, which reuses a base fast tokenizer's pipeline through `train_new_from_iterator`
 - `hub.py`: `push_folder_to_hub`
 
@@ -33,7 +36,7 @@ pytest -m "not network"   # skip tests that download base tokenizers
 - `repeat` and `data_files` are replaced whole, not deep-merged (`_ATOMIC_DICT_FIELDS`).
 - Validation that needs no I/O goes in `__post_init__`. Validation that only matters when loading data goes in `DatasetConfig.check_ready()`.
 - Keep heavy imports (`datasets`, `transformers`) inside functions so the CLI starts fast.
-- A new option needs three things: a config field, a CLI flag that defaults to `None`, and an entry in the overrides dict in `cli/tokenizer.py`.
+- A new option needs three things: a config field, a CLI flag that defaults to `None`, and an entry in the overrides dict in the command's `cli/*.py` (dataset flags: `cli/_common.py`).
 - Upsampling: each subset is iterated once to count docs, then replayed. Explicit `repeat` wins over `upsample_tiers`, and the first matching tier applies.
 - BPE tokenizers get `clean_up_tokenization_spaces = False`, because cleanup corrupts decoding.
 - `vocab_size` should be a multiple of 64 (a warning is logged otherwise).
@@ -75,7 +78,32 @@ pytest -m "not network"   # skip tests that download base tokenizers
 
 `examples/afrimodernbert_tokenizer.json` reproduces the AfriModernBERT tokenizer.
 
+## Data preparation (`DataPrepConfig`)
+
+Packing: each doc is tokenized with the tokenizer's specials (`[CLS] … [SEP]` / `<s> … </s>`), docs are concatenated and cut into exact `chunk_size` blocks. No padding and no attention mask; the tail of each `map` batch (< `chunk_size` tokens) is dropped. Chunks are shuffled with `dataset.seed`, and validation is held out at the chunk level (with upsampling, repeated docs can land in both splits).
+
+| key | default | description |
+|---|---|---|
+| `tokenizer` | `tokenizer` | trained tokenizer folder or Hub id |
+| `chunk_sizes` | `[512]` | tokens per example; one dataset per size (`"128,512"` also accepted) |
+| `add_special_tokens` | `true` | wrap each doc in the tokenizer's specials |
+| `validation_size` | `0.0` | fraction of chunks held out, in `[0, 1)` |
+| `dataset` | `DatasetConfig()` | same keys as the tokenizer config |
+| `batch_size` | `1000` | docs per tokenize/pack batch |
+| `num_proc` | `null` | processes for tokenize/pack |
+| `output_dir` | `data` | |
+| `cache_dir` | `null` | scratch dir for intermediate Arrow files (system temp by default; keep it short on Windows) |
+| `push_to_hub` / `hub_repo_id` / `hub_private` | `false` / `null` / `false` | one Hub dataset repo, one config `chunk_<size>` per size |
+
+Output directory:
+
+| path | what |
+|---|---|
+| `chunk_<size>/` | `DatasetDict` (`train`, optionally `validation`) with an `input_ids` column (int32); `load_from_disk` |
+| `pretrainer_data_config.json` | the resolved config; can be re-run with `-c` |
+| `data_stats.json` | per-subset docs/repeats, total tokens, chunks and dropped tokens per size |
+
 ## Testing
 
-- `tests/conftest.py` has a `jsonl_corpus` fixture: tiny local JSONL subsets, so no network is needed.
+- `tests/conftest.py` has a `jsonl_corpus` fixture (tiny local JSONL subsets) and a `local_tokenizer` fixture (offline word-level tokenizer with `[CLS] $A [SEP]`), so no network is needed.
 - Mark tests that need internet with `@pytest.mark.network`.

@@ -200,3 +200,53 @@ class TokenizerTrainingConfig(BaseConfig):
             base_tokenizer=self.base_tokenizer or preset.base_tokenizer,
             model_max_length=self.model_max_length or preset.model_max_length,
         )
+
+
+@dataclass
+class DataPrepConfig(BaseConfig):
+    """Config for `pretrainer data prepare`: tokenize a corpus and pack it into fixed-length chunks."""
+
+    _nested: ClassVar[dict[str, type[BaseConfig]]] = {"dataset": DatasetConfig}
+
+    # Trained tokenizer: local folder or Hub id.
+    tokenizer: str = "tokenizer"
+    # One packed dataset is written per chunk size (tokens per example).
+    chunk_sizes: list[int] = field(default_factory=lambda: [512])
+    # Wrap each document in the tokenizer's specials ([CLS] ... [SEP]) before concatenating.
+    add_special_tokens: bool = True
+    # Fraction of packed chunks held out as a validation split. 0 -> train only.
+    validation_size: float = 0.0
+    dataset: DatasetConfig = field(default_factory=DatasetConfig)
+    # Documents per datasets.map batch.
+    batch_size: int = 1000
+    # Processes for tokenizing/packing. None -> single process.
+    num_proc: int | None = None
+    output_dir: str = "data"
+    # Scratch space for the intermediate (unpacked) Arrow files, deleted afterwards.
+    # None -> the system temp dir. Keep the path short on Windows (260-char path limit).
+    cache_dir: str | None = None
+    push_to_hub: bool = False
+    hub_repo_id: str | None = None
+    hub_private: bool = False
+
+    def __post_init__(self) -> None:
+        if isinstance(self.dataset, dict):
+            self.dataset = DatasetConfig.from_dict(self.dataset)
+        sizes = self.chunk_sizes
+        if isinstance(sizes, (str, int)):
+            sizes = [s for s in str(sizes).split(",") if s.strip()]
+        try:
+            sizes = [int(str(s).strip().replace("_", "")) for s in sizes]
+        except ValueError:
+            raise ValueError(f"chunk_sizes must be integers, got {self.chunk_sizes!r}") from None
+        if not sizes or any(s < 2 for s in sizes):
+            raise ValueError(f"chunk_sizes must be a non-empty list of integers >= 2, got {sizes!r}")
+        self.chunk_sizes = sorted(set(sizes))
+        if not 0 <= self.validation_size < 1:
+            raise ValueError("validation_size must be in [0, 1)")
+        if self.batch_size <= 0:
+            raise ValueError("batch_size must be positive")
+        if self.num_proc is not None and self.num_proc <= 0:
+            raise ValueError("num_proc must be positive or null")
+        if self.push_to_hub and not self.hub_repo_id:
+            raise ValueError("push_to_hub requires hub_repo_id (e.g. --hub-repo-id user/my-dataset)")

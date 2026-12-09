@@ -6,6 +6,7 @@ import typer
 from rich.logging import RichHandler
 
 from .. import __version__
+from .data import app as data_app
 from .tokenizer import app as tokenizer_app
 
 app = typer.Typer(
@@ -15,6 +16,7 @@ app = typer.Typer(
     pretty_exceptions_show_locals=False,
 )
 app.add_typer(tokenizer_app, name="tokenizer")
+app.add_typer(data_app, name="data")
 
 
 def _version(value: bool) -> None:
