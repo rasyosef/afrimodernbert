@@ -1,0 +1,84 @@
+site_name: pretrainer
+site_description: Pretrain ModernBERT, RoBERTa or BERT encoders from scratch.
+site_url: https://rasyosef.github.io/afrimodernbert/
+repo_url: https://github.com/rasyosef/afrimodernbert
+repo_name: rasyosef/afrimodernbert
+edit_uri: edit/main/docs/
+strict: true
+
+theme:
+  name: material
+  icon:
+    repo: fontawesome/brands/github
+  palette:
+    - media: "(prefers-color-scheme: light)"
+      scheme: default
+      primary: deep orange
+      accent: amber
+      toggle:
+        icon: material/weather-night
+        name: Switch to dark mode
+    - media: "(prefers-color-scheme: dark)"
+      scheme: slate
+      primary: deep orange
+      accent: amber
+      toggle:
+        icon: material/weather-sunny
+        name: Switch to light mode
+  features:
+    - navigation.tabs
+    - navigation.sections
+    - navigation.top
+    - navigation.footer
+    - navigation.indexes
+    - content.code.copy
+    - content.tabs.link
+    - content.action.edit
+    - search.suggest
+    - search.highlight
+    - toc.follow
+
+markdown_extensions:
+  - admonition
+  - attr_list
+  - md_in_html
+  - tables
+  - toc:
+      permalink: true
+  - pymdownx.details
+  - pymdownx.emoji:
+      emoji_index: !!python/name:material.extensions.emoji.twemoji
+      emoji_generator: !!python/name:material.extensions.emoji.to_svg
+  - pymdownx.highlight:
+      anchor_linenums: true
+  - pymdownx.inlinehilite
+  - pymdownx.snippets:
+      base_path: ["."]
+      check_paths: true
+  - pymdownx.tabbed:
+      alternate_style: true
+  - pymdownx.superfences:
+      custom_fences:
+        - name: mermaid
+          class: mermaid
+          format: !!python/name:pymdownx.superfences.fence_code_format
+
+nav:
+  - Home: index.md
+  - Getting started:
+      - Installation: getting-started/installation.md
+      - Quickstart: getting-started/quickstart.md
+  - User guide:
+      - Training a tokenizer: guide/tokenizers.md
+      - Preparing pretraining data: guide/data-preparation.md
+      - Choosing your data: guide/datasets.md
+      - Config files: guide/config-files.md
+      - Hugging Face Hub: guide/hub.md
+  - Examples:
+      - AfriModernBERT tokenizer: examples/afrimodernbert.md
+  - Reference:
+      - CLI: reference/cli.md
+      - Config keys: reference/config.md
+      - Output files: reference/outputs.md
+  - Troubleshooting: troubleshooting.md
+  - Roadmap: roadmap.md

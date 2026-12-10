@@ -1,6 +1,10 @@
 # pretrainer
 
+[![docs](https://github.com/rasyosef/afrimodernbert/actions/workflows/docs.yml/badge.svg)](https://rasyosef.github.io/afrimodernbert/)
+
 Pretrain ModernBERT, RoBERTa or BERT encoders from scratch. Right now it trains tokenizers and prepares packed pretraining data; MLM pretraining is coming next.
+
+**Documentation: <https://rasyosef.github.io/afrimodernbert/>** (quickstart, user guide, CLI and config reference).
 
 ## Install
 

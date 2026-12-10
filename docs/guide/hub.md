@@ -1,0 +1,59 @@
+# Hugging Face Hub
+
+Log in once with `huggingface-cli login`, or set `HF_TOKEN`. Repos are created if they don't exist yet.
+
+## Tokenizers
+
+Push a tokenizer you already trained:
+
+```bash
+pretrainer tokenizer push ./tokenizer your-name/my-tokenizer
+pretrainer tokenizer push ./tokenizer your-name/my-tokenizer --private
+```
+
+Or push it as part of training:
+
+```bash
+pretrainer tokenizer train --subsets swh_Latn \
+    --push-to-hub --hub-repo-id your-name/my-tokenizer --private
+```
+
+The whole output folder is uploaded, including `pretrainer_tokenizer_config.json` and `training_stats.json`, so anyone can see how the tokenizer was made. Load it with:
+
+```python
+from transformers import AutoTokenizer
+tok = AutoTokenizer.from_pretrained("your-name/my-tokenizer")
+```
+
+Hub tokenizers can also be used directly as input to `data prepare`:
+
+```bash
+pretrainer data prepare --tokenizer your-name/my-tokenizer --subsets swh_Latn
+```
+
+## Datasets
+
+```bash
+pretrainer data prepare --tokenizer ./tokenizer --subsets swh_Latn \
+    --chunk-sizes 128,512 --validation-size 0.01 \
+    --push-to-hub --hub-repo-id your-name/my-data
+```
+
+All chunk sizes go into **one** dataset repo, with **one config per size**: `chunk_128`, `chunk_512`, and so on. Load them with:
+
+```python
+from datasets import load_dataset
+ds = load_dataset("your-name/my-data", "chunk_512")
+```
+
+!!! note
+    Pushing happens at the end of `data prepare`, after everything is saved locally. There is no separate `data push` command yet. To upload a folder you already prepared, use `datasets` directly:
+
+    ```python
+    from datasets import load_from_disk
+    load_from_disk("data/chunk_512").push_to_hub("your-name/my-data", config_name="chunk_512")
+    ```
+
+## Visibility
+
+`--private` / `--public` sets the visibility of a new repo. The default is public.

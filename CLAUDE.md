@@ -36,7 +36,7 @@ pytest -m "not network"   # skip tests that download base tokenizers
 - `repeat` and `data_files` are replaced whole, not deep-merged (`_ATOMIC_DICT_FIELDS`).
 - Validation that needs no I/O goes in `__post_init__`. Validation that only matters when loading data goes in `DatasetConfig.check_ready()`.
 - Keep heavy imports (`datasets`, `transformers`) inside functions so the CLI starts fast.
-- A new option needs three things: a config field, a CLI flag that defaults to `None`, and an entry in the overrides dict in the command's `cli/*.py` (dataset flags: `cli/_common.py`).
+- A new option needs three things: a config field, a CLI flag that defaults to `None`, and an entry in the overrides dict in the command's `cli/*.py` (dataset flags: `cli/_common.py`). Then document it: add it to `docs/reference/config.md` and the relevant `docs/guide/*.md` page, and regenerate `docs/reference/cli.md` (see Docs).
 - Upsampling: each subset is iterated once to count docs, then replayed. Explicit `repeat` wins over `upsample_tiers`, and the first matching tier applies.
 - BPE tokenizers get `clean_up_tokenization_spaces = False`, because cleanup corrupts decoding.
 - `vocab_size` should be a multiple of 64 (a warning is logged otherwise).
@@ -102,6 +102,19 @@ Output directory:
 | `chunk_<size>/` | `DatasetDict` (`train`, optionally `validation`) with an `input_ids` column (int32); `load_from_disk` |
 | `pretrainer_data_config.json` | the resolved config; can be re-run with `-c` |
 | `data_stats.json` | per-subset docs/repeats, total tokens, chunks and dropped tokens per size |
+
+## Docs
+
+MkDocs Material site in `docs/` (config: `mkdocs.yml`), deployed to https://rasyosef.github.io/afrimodernbert/ by `.github/workflows/docs.yml` on pushes to `main` (GitHub Pages source: GitHub Actions).
+
+```bash
+pip install -e ".[docs]"
+mkdocs serve                  # live preview at http://127.0.0.1:8000
+typer pretrainer.cli utils docs --name pretrainer --title "CLI reference" --output docs/reference/cli.md
+mkdocs build --strict         # what CI runs; broken links fail the build
+```
+
+`docs/reference/cli.md` is generated (CI regenerates it before building); don't edit it by hand.
 
 ## Testing
 
