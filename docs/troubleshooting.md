@@ -58,4 +58,4 @@ The chunk sizes are longer than the maximum length stored in the tokenizer. That
 
 Streaming depends on your connection to the Hub. For repeated runs on the same data, use `--no-streaming` to download the data once into the Hugging Face cache, and add `--num-proc` (tokenizer) or `--download-num-proc` (data) to parallelize the download.
 
-Still stuck? [Open an issue](https://github.com/rasyosef/afrimodernbert/issues).
+Still stuck? [Open an issue](https://github.com/rasyosef/pretrainer/issues).

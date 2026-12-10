@@ -5,7 +5,7 @@ pretrainer needs **Python 3.10 or newer**.
 ## Install from GitHub
 
 ```bash
-pip install git+https://github.com/rasyosef/afrimodernbert.git
+pip install git+https://github.com/rasyosef/pretrainer.git
 ```
 
 Check that it works:
@@ -23,7 +23,7 @@ pretrainer --help
         ```bash
         python -m venv .venv
         source .venv/bin/activate
-        pip install git+https://github.com/rasyosef/afrimodernbert.git
+        pip install git+https://github.com/rasyosef/pretrainer.git
         ```
 
     === "Windows (PowerShell)"
@@ -31,7 +31,7 @@ pretrainer --help
         ```powershell
         python -m venv .venv
         .venv\Scripts\Activate.ps1
-        pip install git+https://github.com/rasyosef/afrimodernbert.git
+        pip install git+https://github.com/rasyosef/pretrainer.git
         ```
 
 ## Install for development
@@ -39,8 +39,8 @@ pretrainer --help
 Clone the repository and install it in editable mode with the test dependencies:
 
 ```bash
-git clone https://github.com/rasyosef/afrimodernbert.git
-cd afrimodernbert
+git clone https://github.com/rasyosef/pretrainer.git
+cd pretrainer
 pip install -e ".[dev]"
 pytest -m "not network"     # fast, offline tests
 pytest                      # all tests (downloads base tokenizers)

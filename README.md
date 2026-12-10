@@ -1,17 +1,17 @@
 # pretrainer
 
-[![docs](https://github.com/rasyosef/afrimodernbert/actions/workflows/docs.yml/badge.svg)](https://rasyosef.github.io/afrimodernbert/)
+[![docs](https://github.com/rasyosef/pretrainer/actions/workflows/docs.yml/badge.svg)](https://rasyosef.github.io/pretrainer/)
 
 Pretrain ModernBERT, RoBERTa or BERT encoders from scratch. Right now it trains tokenizers and prepares packed pretraining data; MLM pretraining is coming next.
 
-**Documentation: <https://rasyosef.github.io/afrimodernbert/>** (quickstart, user guide, CLI and config reference).
+**Documentation: <https://rasyosef.github.io/pretrainer/>** (quickstart, user guide, CLI and config reference).
 
 ## Install
 
 Requires Python 3.10+.
 
 ```bash
-pip install git+https://github.com/rasyosef/afrimodernbert.git
+pip install git+https://github.com/rasyosef/pretrainer.git
 ```
 
 ## Train a tokenizer

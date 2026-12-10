@@ -1,8 +1,8 @@
 site_name: pretrainer
 site_description: Pretrain ModernBERT, RoBERTa or BERT encoders from scratch.
-site_url: https://rasyosef.github.io/afrimodernbert/
-repo_url: https://github.com/rasyosef/afrimodernbert
-repo_name: rasyosef/afrimodernbert
+site_url: https://rasyosef.github.io/pretrainer/
+repo_url: https://github.com/rasyosef/pretrainer
+repo_name: rasyosef/pretrainer
 edit_uri: edit/main/docs/
 strict: true
 

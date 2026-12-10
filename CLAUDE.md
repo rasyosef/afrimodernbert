@@ -105,7 +105,7 @@ Output directory:
 
 ## Docs
 
-MkDocs Material site in `docs/` (config: `mkdocs.yml`), deployed to https://rasyosef.github.io/afrimodernbert/ by `.github/workflows/docs.yml` on pushes to `main` (GitHub Pages source: GitHub Actions).
+MkDocs Material site in `docs/` (config: `mkdocs.yml`), deployed to https://rasyosef.github.io/pretrainer/ by `.github/workflows/docs.yml` on pushes to `main` (GitHub Pages source: GitHub Actions).
 
 ```bash
 pip install -e ".[docs]"

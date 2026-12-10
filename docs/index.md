@@ -26,7 +26,7 @@ flowchart LR
 ## Quick start in three commands
 
 ```bash
-pip install git+https://github.com/rasyosef/afrimodernbert.git
+pip install git+https://github.com/rasyosef/pretrainer.git
 
 pretrainer tokenizer train --subsets swh_Latn,amh_Ethi,hau_Latn --vocab-size 32768 --max-docs 100000
 

@@ -49,4 +49,4 @@ trainer = Trainer(
 trainer.train()
 ```
 
-Follow progress or request features on [GitHub](https://github.com/rasyosef/afrimodernbert/issues).
+Follow progress or request features on [GitHub](https://github.com/rasyosef/pretrainer/issues).

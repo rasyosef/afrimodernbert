@@ -1,10 +1,10 @@
 # AfriModernBERT tokenizer
 
-[`examples/afrimodernbert_tokenizer.json`](https://github.com/rasyosef/afrimodernbert/blob/main/examples/afrimodernbert_tokenizer.json) reproduces the AfriModernBERT tokenizer: a 65,024-token ModernBERT BPE vocabulary trained on 16 African languages from FineWeb-2.
+[`examples/afrimodernbert_tokenizer.json`](https://github.com/rasyosef/pretrainer/blob/main/examples/afrimodernbert_tokenizer.json) reproduces the AfriModernBERT tokenizer: a 65,024-token ModernBERT BPE vocabulary trained on 16 African languages from FineWeb-2.
 
 ```bash
-git clone https://github.com/rasyosef/afrimodernbert.git
-cd afrimodernbert
+git clone https://github.com/rasyosef/pretrainer.git
+cd pretrainer
 pretrainer tokenizer train -c examples/afrimodernbert_tokenizer.json
 ```
 
